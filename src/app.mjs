@@ -532,12 +532,12 @@ function openBook(selected){
 function openGuide(advanced=false){
  const basic=`<div class="guideLead">
     <div class="example" aria-hidden="true"><i class="token"></i><div class="sample lineSample">${RouteBoard.painted('I')}${Pict.star()}</div><i class="token building"></i></div>
-    <h3>線路をつないで、右の駅へ。</h3>
+    <h3>３匹を迎えに、全16駅の旅へ。</h3>
    </div>
    <div class="ruleList">
     <div><b>1</b><p>線路をタップすると、右に90度回ります。汽車からつながった線路は金色になります。</p></div>
     <div><b>2</b><p>駅の信号が緑に変わったら「出発」。星は集めなくても次の駅へ進めます。</p></div>
-    <div><b>3</b><p>寄り道すると各駅で星を３つ拾えます。「ヒント」は星３つへの一手を教えてくれます。</p></div>
+    <div><b>3</b><p>星はおまけ。集めなくても全16駅を走れば、みんなで朝日を見られます。「ヒント」で星３つを目指せます。</p></div>
    </div>
    <p class="note">きっぷ帳から遊んだ駅に戻れます。記録はこのブラウザに自動で保存されます。</p>`;
  const special=`<div class="ruleList extra">

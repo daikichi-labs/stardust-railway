@@ -10,4 +10,4 @@ def subset(font,out,content):
     codes=','.join(f'U+{ord(c):04X}' for c in sorted(set(content)) if 127<ord(c)<0x10000)
     subprocess.run(['pyftsubset',str(src/font),'--unicodes='+codes,'--layout-features=*','--flavor=woff2','--output-file=fonts/'+out+'.woff2','--no-hinting'],check=True)
 subset('ShipporiMincho-Bold.ttf','night',corpus)
-subset('KaiseiTokumin-ExtraBold.ttf','logo','ピノと星くず鉄道星が降った夜お迎えの時間流れ星のいたずら星見橋の朝')
+subset('KaiseiTokumin-ExtraBold.ttf','logo','ピノと星くず鉄道３匹を迎えに線路をつなごう星見橋の朝')

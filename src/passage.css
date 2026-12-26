@@ -10,7 +10,7 @@
 #film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #filmTools{position:absolute;left:calc(var(--safeL) + 2.3vmin);top:var(--top);display:flex;gap:1.2vmin;z-index:3}
 #filmSkip{font-size:clamp(13px,1.75vmin,21px);padding:0 1.25em;letter-spacing:.05em}
-#filmCaption{position:absolute;left:50%;top:28.5%;translate:-50% -50%;width:90%;text-align:center;
+#filmCaption{position:absolute;inset-inline:0;top:28.5%;transform:translateY(-50%);margin-inline:auto;width:90%;text-align:center;
  display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;
  color:#fff3ce;text-shadow:0 2px 7px #061227;line-height:1.5}
 #filmSmall{display:flex;gap:.95em;align-items:center;justify-content:center;
@@ -19,7 +19,7 @@
 #filmSmall::after{rotate:180deg}
 #filmHead{margin:.17em 0 .38em;font:800 clamp(34px,min(6.4vw,7.85vh),94px)/1.32 Logo,Night,serif;
  letter-spacing:.105em;text-indent:.105em;color:#ffeaaf;filter:drop-shadow(0 3px 0 #895330)}
-#filmWords{font:600 clamp(16px,min(2.1vw,3.15vh),38px)/1.84 var(--font);letter-spacing:.09em;white-space:pre-line;
+#filmWords{font:600 clamp(16px,min(2.1vw,3.15vh),38px)/1.84 var(--font);letter-spacing:.035em;white-space:pre-line;
  min-height:3.68em;color:#fff6dd}
 #filmBar{position:absolute;bottom:calc(var(--safeB) + 4.7vh);left:50%;translate:-50% 0;
  width:max-content;max-width:96vw;display:flex;align-items:center;flex-direction:column;gap:min(2vh,22px)}
@@ -59,7 +59,7 @@
 @media(orientation:portrait){
  #game[data-screen=afterword] #actors{width:96%;height:62%;bottom:7%}
  #game[data-screen=afterword] #line{top:20%;min-width:0;width:84%;font-size:clamp(15px,4.1vw,28px)}
- #filmWords{font-size:clamp(14px,4.2vw,26px);letter-spacing:.04em}
+ #filmWords{font-size:min(4.55vw,26px);letter-spacing:.02em}
  #filmHead{font-size:clamp(28px,8.2vw,64px);margin:.35em 0 .58em}
  #filmSmall{font-size:clamp(12px,3.45vw,23px)}
  #filmCaption{top:32%;width:98%}
@@ -98,7 +98,7 @@
  #filmStamp{display:none}
  #filmCaption{top:30%}
  #filmHead{margin:.23em 0;font-size:6vh}
- #filmWords{font-size:2.55vh}
+ #filmWords{font-size:min(2.55vh,4.55vw)}
  #filmSmall{font-size:2vh}
  #passage[data-direction=home][data-shot="1"] #filmHead{font-size:6.3vh}
 }

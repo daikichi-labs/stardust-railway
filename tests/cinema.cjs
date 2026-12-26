@@ -25,6 +25,19 @@ async function run(){
    const finishTalk=async()=>{for(let n=0;n<6;n++)await press('#line')};
    await page.goto(url);
    await press('#start');
+   await page.evaluate(()=>{
+     const caption=document.querySelector('#filmCaption');
+     for(const effect of caption.getAnimations()){
+       effect.pause();
+       for(const ms of [0,100,200,300]){
+         effect.currentTime=ms;
+         const box=caption.getBoundingClientRect();
+         if(Math.abs(box.left+box.width/2-innerWidth/2)>1)throw Error('Caption shifted during fade');
+       }
+       effect.finish();
+     }
+   });
+   assert.match(await page.innerText('#filmSmall'),/全１６駅/);
    await press('#filmPause');
    assert.equal(await page.getAttribute('#passage','data-paused'),'true');
    await page.waitForTimeout(4250);

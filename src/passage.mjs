@@ -22,7 +22,7 @@ const Passage=(()=>{
       ctx.restore();
     }
   }
-  const spans=[4100,4800,4600];
+  const spans=[4200,4800,4500];
   function fit(){
     if(!current)return;
     w=film.clientWidth;h=film.clientHeight;
@@ -169,14 +169,14 @@ const Passage=(()=>{
       byId('filmSkip').hidden=n===1;
     }else{
       const line=Lines.opening[n];
-      head.textContent=['星が降った夜','お迎えの時間','流れ星のいたずら'][n];
-      small.textContent='星見橋　・　夜行便';
+      head.textContent=['星くず鉄道','３匹を迎えに','線路をつなごう'][n];
+      small.textContent='全１６駅の旅';
       text.textContent=line.text;
       progress.innerHTML=spans.map((_,i)=>`<i class="${n===i?'now':''}"></i>`).join('');
       endButton.innerHTML=(n===2?(current.review?'きっぷ帳へ':'線路を直す'):'次へ')+icon('right');
       if(n===2)Sound.effect('light');
     }
-    if(!pref.matches)byId('filmCaption').animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:430,easing:'ease-out'});
+    if(!pref.matches)byId('filmCaption').animate([{opacity:.25},{opacity:1}],{duration:300,easing:'ease-out'});
     byId('announce').textContent=[small,head,text].map(v=>v.textContent).join('。');
     controls();paint();
   }
