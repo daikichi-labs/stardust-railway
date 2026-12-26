@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071e36">
+<meta name="color-scheme" content="dark">
+<title>ピノと星くず鉄道</title>
+<meta name="description" content="運転士ピノと線路をくるりと回して、仲間を迎えに。小さなハムスターたちと旅する、全16駅の夜汽車パズル。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%230d3746'/%3E%3Cpath d='M32 7 39 24 58 26 44 39 48 57 32 48 16 57 20 39 6 26 25 24Z' fill='%23ffda82'/%3E%3C/svg%3E">
+<!--PRELOAD-->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="game" data-screen="title" aria-label="ピノと星くず鉄道">
+  <div id="world" aria-hidden="true"><div id="scene"></div><div id="shade"></div></div>
+  <canvas id="air" aria-hidden="true"></canvas>
+  <div id="bezel" aria-hidden="true"></div>
+  <div id="topbar">
+    <nav id="leftTools" aria-label="ゲームメニュー" hidden>
+      <button class="orb" data-do="home" aria-label="タイトルに戻る" title="タイトルに戻る" data-ico="home"></button>
+      <button class="orb wider" aria-label="きっぷ帳" data-do="book" data-ico="ticket"><span>きっぷ帳</span></button>
+    </nav>
+    <div id="rightTools">
+      <button class="orb" id="quickHelp" data-do="guide" data-ico="help" aria-label="遊び方" title="遊び方" hidden></button>
+      <button class="orb" id="sound" data-do="sound" aria-label="音をオンにする" aria-pressed="false"></button>
+      <button class="orb" id="fullscreen" data-do="fullscreen" data-ico="expand" aria-label="全画面" title="全画面"></button>
+    </div>
+  </div>
+  <section id="title" aria-labelledby="logoTitle">
+    <div id="mast">
+      <div id="emblem" aria-hidden="true"></div>
+      <h1 id="logoTitle" aria-label="ピノと星くず鉄道">
+        <span class="over" aria-hidden="true">ピノ<span>と</span></span>
+        <span class="big" aria-hidden="true"><span>星</span><span class="kana">くず</span><span>鉄道</span></span>
+      </h1>
+      <div class="latin"><i></i>STARDUST RAILWAY<i></i></div>
+    </div>
+    <div id="boarding">
+      <button id="start" class="fare" data-do="start"></button>
+      <div class="subnav">
+        <button data-do="book" data-ico="ticket">きっぷ帳</button>
+        <span aria-hidden="true"></span>
+        <button data-do="guide" data-ico="book">遊び方</button>
+      </div>
+    </div>
+  </section>
+  <section id="play" aria-label="線路パズル" hidden>
+    <div id="cabSlot">
+      <div id="cab">
+        <header id="stationHeader">
+          <div class="stationName"><span id="stationNum"></span><h2 id="stationName"></h2></div>
+          <div id="stars"></div>
+        </header>
+        <div id="chart">
+          <div id="board" role="group" aria-label="線路を回して右の駅までつなごう"></div>
+        </div>
+        <div class="controls">
+          <button class="lever" id="undo" data-do="undo" data-ico="undo"><span>一手戻す</span></button>
+          <button class="lever" id="reset" data-do="reset" data-ico="reset"><span>やり直す</span></button>
+          <button class="lever" id="hint" data-do="hint" data-ico="lamp"><span>ヒント</span></button>
+          <button class="go" id="depart" data-do="go"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="actors" hidden></div>
+  <div id="chatter" hidden>
+    <div class="cloud" role="status">
+      <div id="speaker"></div>
+      <div id="say"></div>
+    </div>
+  </div>
+  <section id="arrive" hidden aria-label="駅に到着">
+    <div id="arrivalPanel"></div>
+  </section>
+  <section id="cinema" hidden aria-label="おはなし">
+    <button id="skip" data-do="skip">スキップ</button>
+    <div id="storyTicket" hidden></div>
+    <button id="line" data-do="advance">
+      <span id="who"></span>
+      <span id="words"></span>
+      <span id="nextMark" aria-hidden="true"></span>
+    </button>
+    <button id="sit" class="fare" data-do="sit" hidden></button>
+  </section>
+  <section id="passage" hidden aria-label="星見橋">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div id="filmTools">
+      <button id="filmSkip" data-do="filmSkip" class="orb wider">スキップ</button>
+      <button id="filmPause" data-do="filmPause" class="orb" aria-label="一時停止"></button>
+    </div>
+    <div id="filmCaption">
+      <div id="filmStamp" data-ico="star" aria-hidden="true"></div>
+      <p id="filmSmall"></p>
+      <h2 id="filmHead"></h2>
+      <p id="filmWords"></p>
+    </div>
+    <div id="filmBar">
+      <div id="filmProgress" aria-hidden="true"></div>
+      <div id="filmButtons">
+        <button id="filmNext" data-do="filmNext"></button>
+        <button id="filmPhoto" data-do="photo" data-ico="camera" hidden>記念写真</button>
+      </div>
+    </div>
+  </section>
+  <section id="end" aria-label="旅のおわり" hidden></section>
+  <div id="toast" role="status"></div>
+  <div id="announce" class="sr" aria-live="polite"></div>
+  <div id="curtain" aria-hidden="true"></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div id="modalInner"></div>
+  <button data-do="close" class="close orb" data-ico="close" aria-label="閉じる"></button>
+</dialog>
+<noscript>遊ぶにはブラウザで JavaScript を有効にしてください。</noscript>
+<script>/*CODE*/</script>
+</body>
+</html>

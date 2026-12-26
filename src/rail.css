@@ -1,0 +1,145 @@
+/* Control strip and touch targets */
+.controls{height:var(--fh);display:flex;align-items:center;justify-content:space-between;gap:1.4cqw;padding:0 .75cqw}
+.lever{color:#ffedcb;font-size:clamp(13px,2.38cqw,23px);gap:.4em;letter-spacing:.02em;flex:1;
+  min-height:42px;white-space:nowrap;border-radius:8px;height:70%;max-height:68px;font-weight:600}
+.lever .icon{color:#f8cc81;width:1.33em;height:1.33em}
+.lever:disabled{opacity:.44}
+.go{height:71%;width:28.5%;font-weight:700;font-size:clamp(15px,3.2cqw,32px);letter-spacing:.075em;gap:.42em;line-height:1.1;
+  border:1px solid #9e8866;color:#b0b8ae;background:#1b3947;box-shadow:inset 0 0 0 3px #112633,inset 0 0 0 4px #9d86524d;
+  border-radius:clamp(8px,1.8cqw,17px);transition:background-color .3s,filter .2s,translate .14s}
+.go .icon{width:1.16em;height:1.16em}
+.go.armed{color:#3d2817;border:1px solid #fff0a7;background:linear-gradient(#ffeabc,#ffc662 70%,#e7a252);
+  box-shadow:0 2px 0 #925626,0 0 15px #efa73643,inset 0 0 0 3px #ffe6a6,inset 0 0 0 4px #ac6d29}
+.go.motion{background:#20576a;color:#ffeec2}
+#game:is([data-screen=play],[data-screen=ride],[data-screen=arrive]) #scene{background-size:cover;background-position:84% 73%}
+#game:is([data-screen=play],[data-screen=ride],[data-screen=arrive]) #shade{
+ background:linear-gradient(90deg,#0010239e,transparent 65%),linear-gradient(0deg,#110b204d,transparent 21%,transparent 80%,#04122476)}
+#actors{pointer-events:none;position:absolute;inset:auto 3.2% 0 auto;width:36.5%;height:100%;z-index:6}
+#actors button{pointer-events:auto;display:block;filter:drop-shadow(0 3px 4px #320f0433);outline-offset:1px;transition:filter .14s}
+#actors button span{left:auto}
+#actors button:focus-visible{outline:2px dashed var(--cream);border-radius:50%}
+#actors button:active{translate:0 1px}
+#actors button>span:first-child{filter:blur(1px)}
+#actors button>span:last-child{will-change:transform}
+#actors .touchPuff{position:absolute;z-index:101;pointer-events:none;color:#ffc76a;filter:drop-shadow(0 2px 1px #67321c);
+  transform:translate(-50%,-50%);font-size:clamp(18px,3.2vmin,42px);animation:heart .96s ease-out both}
+@keyframes heart{0%{scale:.45;opacity:.3}20%{opacity:1;scale:1.16}80%{opacity:1;translate:3px -5vh}100%{translate:6px -7vh;opacity:0}}
+#chatter{position:absolute;display:flex;align-items:flex-end;justify-content:center;right:3.8%;width:35%;
+  bottom:calc(18% + min(14.7vw,23vh));pointer-events:none;z-index:7}
+.cloud{position:relative;min-width:62%;max-width:100%;padding:1.1em 1.42em 1.17em;white-space:normal;
+  line-height:1.74;font-family:var(--font);font-weight:600;letter-spacing:.035em;
+  color:#452b20;text-align:left;font-size:clamp(14px,min(1.49vw,2.35vh),29px);
+  filter:drop-shadow(0 3px 8px #00142747);
+  background:linear-gradient(120deg,#fff9de,#ffefce);border-radius:1.1em 1.1em 1.1em .9em;
+  box-shadow:0 0 0 1.5px #ae7648,inset 0 0 0 3px #fff3ce,inset 0 0 0 4px #bd8d4c91}
+.cloud::before{content:"";position:absolute;bottom:-.59em;left:var(--speaker,50%);height:1.24em;width:1.24em;
+  transform:translateX(-50%) rotate(45deg);border-radius:0 0 .14em 0;background:#fff1d1;
+  box-shadow:1px 1px 0 0 #b37a4c,inset -3px -3px 0 0 #ffefc8,inset -4px -4px 0 #c89f62}
+#speaker{position:absolute;top:-1.15em;left:1em;border-radius:2em;font-size:.8em;font-weight:700;
+ background:#155061;color:#fff2c4;padding:.16em 1.03em .24em;letter-spacing:.11em;
+ border:1px solid #ffdf93;box-shadow:0 2px 4px #3d230f30}
+#say{white-space:pre-line;text-wrap:balance;position:relative;z-index:2;overflow-wrap:anywhere;line-break:strict}
+#game[data-screen=ride] .tile,#game[data-screen=ride] #actors button{pointer-events:none}
+#game[data-screen=ride] .tileArt{transition:none}
+@media (hover:hover){.lever:not(:disabled):hover{background:#5fa2b72e}
+ #actors button:hover{filter:drop-shadow(0 0 8px #ffcd7160) brightness(1.03)}}
+@container (max-width:540px){
+ .lever{flex-direction:column;gap:.18em;min-height:44px;font-size:clamp(11px,3.3cqw,15px);font-family:var(--sans);line-height:1.15}
+ .lever .icon{height:1.43em;width:1.43em}
+ .go{font-size:clamp(14px,4.3cqw,22px);gap:.2em;width:30.5%;height:75%}
+ .go .icon{width:1em}
+ #stationName{font-size:clamp(15px,4.6cqw,24px);letter-spacing:.035em}
+ #stationNum{font-size:clamp(12px,3.25cqw,15px);padding:.27em .4em}
+ #stars{font-size:clamp(12px,3.95cqw,18px);gap:.21em}
+ .suggest::after{box-shadow:inset 0 0 0 2px #ffdc73}
+ .turnMark{font-size:max(12px,.19em)}
+}
+@media(max-aspect-ratio:5/4) and (min-aspect-ratio:1/1){
+ #cabSlot{left:3.8vw;width:57vw;bottom:12%}
+ #actors{width:37%;right:2%}
+ #chatter{right:3%;width:34.8%}
+ .cloud{font-size:1.52vw}
+}
+@media(max-aspect-ratio:1/1){
+ #game:is([data-screen=play],[data-screen=ride],[data-screen=arrive]) #scene{background-size:cover;background-position:80% 73%}
+ #game:is([data-screen=play],[data-screen=ride],[data-screen=arrive]) #shade{background:linear-gradient(#00102469,transparent 54%,#21112414 84%,#1c0b1f5e)}
+ #game:is([data-screen=play],[data-screen=ride]) #bezel{opacity:.62}
+ #cabSlot{left:50%;width:min(94vw,78dvh);top:calc(var(--top) + var(--orb) + max(10px,1.6dvh));bottom:36%;
+   transform:translateX(-50%);place-items:start center}
+ #cab{--hh:clamp(40px,10.5cqw,65px);--fh:clamp(57px,14.5cqw,78px);--cabPad:clamp(6px,2.1cqw,14px)}
+ #chatter{bottom:calc(var(--safeB) + 5.7dvh);right:4.8%;width:55%;min-height:15%;justify-content:flex-start}
+ .cloud{font-size:clamp(12px,min(3.46vw,2.07dvh),22px);padding:1.14em 1em 1em;line-height:1.68;letter-spacing:.025em;width:100%}
+ .cloud::before{top:auto;left:-.51em;bottom:27%;transform:rotate(135deg)}
+ #actors{top:auto;bottom:1.5%;left:2.4%;height:30%;width:37%;right:auto}
+}
+@media(max-aspect-ratio:3/5){
+ #cabSlot{bottom:31%;top:calc(var(--top) + var(--orb) + 3.55dvh);place-items:center}
+ #actors{bottom:2.5%}
+ #chatter{bottom:calc(var(--safeB) + 7.8dvh)}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){
+ #cabSlot{bottom:30%;width:86vw}
+ #actors{bottom:2.3%;height:27%;left:6%;width:30%}
+ #chatter{right:7.7%;bottom:8.7dvh;width:54%}
+ .cloud{font-size:clamp(13px,2.2dvh,23px)}
+}
+@media(orientation:landscape) and (max-height:540px) {
+ #cabSlot{top:calc(var(--top) + var(--orb) + 1.7vh);left:calc(var(--safeL) + 2.2vw);width:53%;bottom:calc(var(--safeB) + 2.5vh)}
+ #cab{--hh:34px;--fh:42px;--cabPad:6px;border-radius:12px}
+ #chart{padding:2px 0}
+ #actors{right:2.5%;width:39%}
+ #chatter{right:3.4%;width:37%;bottom:calc(17% + min(14.5vw,27vh))}
+ .cloud{font-size:clamp(12px,min(1.9vw,3.6vh),17px);line-height:1.5;padding:1.05em 1.18em 1em}
+ #stationHeader{height:34px}
+ #stationName{font-size:clamp(12px,4.65cqw,20px)}
+ #stationNum{font-size:11px}
+ #stars{font-size:clamp(11px,3.9cqw,14px)}
+ .controls{gap:.8cqw;height:42px}
+ .lever{flex-direction:row;gap:3px;min-height:36px;font-size:clamp(10px,3.24cqw,13px)}
+ .lever .icon{width:1.25em}
+ .go{font-size:clamp(13px,4.35cqw,17px);height:34px}
+ .orb.wider span{font-size:13px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:630px) {
+ #cabSlot{top:calc(var(--top) + var(--orb) + 10px);bottom:29%}
+ #cab{--hh:37px;--fh:51px}
+ #actors{height:26%;bottom:1.3%}
+ #chatter{bottom:8%}
+ .cloud{font-size:clamp(11px,3.4vw,13px)}
+}
+@media(max-height:420px) and (min-aspect-ratio:5/4){
+ #cabSlot{width:min(53vw,calc(55vw - var(--safeL)))}
+ #cabSlot{top:calc(var(--safeT) + 2.4vh);bottom:calc(var(--safeB) + 2.8vh)}
+ #game:is([data-screen=play],[data-screen=ride]) #topbar{left:max(58.3%,calc(var(--safeL) + 56.5vw))}
+ #game:is([data-screen=play],[data-screen=ride]) #topbar .orb{--orb:34px}
+ #game:is([data-screen=play],[data-screen=ride]) #topbar .wider{width:34px;padding:0}
+ #game:is([data-screen=play],[data-screen=ride]) #topbar .wider span{display:none}
+ #actors{height:99%}
+ #chatter{bottom:calc(17% + 28vh)}
+}
+
+@media(max-width:362px){
+ #topbar .orb.wider{padding:0;width:var(--orb)}
+ #topbar .orb.wider span{display:none}
+}
+@media(orientation:portrait){
+ #game.hasPal:is([data-screen=play],[data-screen=ride]) #actors{left:2.2%;width:37%}
+ #game.hasPal #chatter{right:4.5%;width:54%}
+}
+@media(max-aspect-ratio:13/25){
+ #game.hasPal:is([data-screen=play],[data-screen=ride]) #actors{left:11%;bottom:1.5%;width:78%;height:27%}
+ #game.hasPal #chatter{right:11%;width:78%;bottom:calc(7.5dvh + min(29.7vw,14.8dvh));justify-content:center}
+ #game.hasPal .cloud{width:auto;min-width:82%;padding:.94em 1.3em 1em;font-size:clamp(12px,3.65vw,22px)}
+ #game.hasPal .cloud::before{bottom:-.59em;left:var(--speaker,50%);transform:translateX(-50%) rotate(45deg)}
+ #game:not(.hasPal):is([data-screen=play],[data-screen=ride]) #actors{bottom:6%;left:1.6%;width:39%}
+ #game:not(.hasPal) #chatter{bottom:calc(var(--safeB) + 10.9dvh)}
+}
+@media(max-aspect-ratio:13/25) and (min-aspect-ratio:12/25){
+ #game.hasPal #cabSlot{bottom:34%;top:calc(var(--top) + var(--orb) + 1.7dvh)}
+ #game.hasPal #chatter{bottom:calc(6.75dvh + min(29.7vw,14.8dvh))}
+ #game.hasPal .cloud{padding:.84em 1.12em .92em}
+}
+@media(min-aspect-ratio:13/25) and (max-aspect-ratio:3/5){
+ #say{font-size:.97em}
+}
+

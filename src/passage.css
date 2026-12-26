@@ -1,0 +1,104 @@
+/* Fixed camera on Hoshimi Bridge. Align the track with both 1672 × 941 views. */
+#passage{position:absolute;inset:0;isolation:isolate;z-index:9}
+#game:is([data-screen=opening],[data-screen=ending]) #scene{
+  background-size:cover;background-position:76% 67.5%}
+#game[data-screen=ending] #scene{background-position:27% 67.5%}
+#game[data-screen=opening] #shade{
+  background:linear-gradient(180deg,#020f2470,transparent 52%,transparent 68%,#000f29ba)}
+#game[data-screen=ending] #shade{
+  background:linear-gradient(180deg,#fff4d927,transparent 51%,transparent 68%,#120e21a8)}
+#film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#filmTools{position:absolute;left:calc(var(--safeL) + 2.3vmin);top:var(--top);display:flex;gap:1.2vmin;z-index:3}
+#filmSkip{font-size:clamp(13px,1.75vmin,21px);padding:0 1.25em;letter-spacing:.05em}
+#filmCaption{position:absolute;left:50%;top:28.5%;translate:-50% -50%;width:90%;text-align:center;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;
+ color:#fff3ce;text-shadow:0 2px 7px #061227;line-height:1.5}
+#filmSmall{display:flex;gap:.95em;align-items:center;justify-content:center;
+ color:#ffdc8f;font-weight:600;font-size:clamp(13px,2.1vmin,30px);letter-spacing:.24em;text-indent:.24em}
+#filmSmall::before,#filmSmall::after{content:"";width:4.4em;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+#filmSmall::after{rotate:180deg}
+#filmHead{margin:.17em 0 .38em;font:800 clamp(34px,min(6.4vw,7.85vh),94px)/1.32 Logo,Night,serif;
+ letter-spacing:.105em;text-indent:.105em;color:#ffeaaf;filter:drop-shadow(0 3px 0 #895330)}
+#filmWords{font:600 clamp(16px,min(2.1vw,3.15vh),38px)/1.84 var(--font);letter-spacing:.09em;white-space:pre-line;
+ min-height:3.68em;color:#fff6dd}
+#filmBar{position:absolute;bottom:calc(var(--safeB) + 4.7vh);left:50%;translate:-50% 0;
+ width:max-content;max-width:96vw;display:flex;align-items:center;flex-direction:column;gap:min(2vh,22px)}
+#filmButtons{display:flex;gap:1.25em;align-items:center;justify-content:center}
+#filmNext,#filmPhoto{font-size:clamp(15px,2.3vmin,28px);letter-spacing:.095em;min-width:8.1em;gap:.42em;
+ padding:.59em 1.25em;line-height:1.52;min-height:42px;border-radius:3em;border:1px solid #ffe6a3;
+ box-shadow:0 2px 7px #030a1477,inset 0 0 0 3px #092334,inset 0 0 0 4px #a78b56;background:#102d40ec;color:#ffefc7}
+#filmNext:focus:not(:focus-visible){outline:0}
+#filmButtons .icon{width:1em}
+#passage[data-direction=away][data-shot="2"] #filmNext,#filmPhoto{color:#422d1c;
+ background:linear-gradient(160deg,#fff4cb,#ffce74);box-shadow:0 2px 1px #995e22,0 5px 16px #060e1c7a,inset 0 0 0 3px #ffe19a,inset 0 0 0 4px #b88134}
+#filmProgress{display:flex;gap:14px;align-items:center;justify-content:center;height:12px}
+#filmProgress:empty{display:none}
+#filmProgress i{display:block;width:7px;height:7px;rotate:45deg;background:#092136;border:1px solid #ffe4a7}
+#filmProgress .now{background:#ffe29a;scale:1.31;box-shadow:0 0 9px #ffc144}
+#passage[data-direction=home] #filmCaption{top:27%;text-shadow:0 1px 5px #ffe1b1,0 1px 24px #fff4d7}
+#passage[data-direction=home] #filmHead{color:#243453;filter:drop-shadow(0 2px 0 #fff1ce);letter-spacing:.05em;text-indent:.05em}
+#passage[data-direction=home] #filmWords{min-height:0;color:#452e3a}
+#passage[data-direction=home] #filmSmall{color:#533044}
+#passage[data-direction=home][data-shot="1"] #filmHead{font-size:min(7.5vw,7.2vh,84px)}
+#game[data-screen=afterword] #scene{background-position:center 86%}
+#game[data-screen=afterword] #shade{background:linear-gradient(0deg,#04172823,transparent 59%,#14051a15)}
+#game[data-screen=afterword] #actors{left:50%;width:min(78vw,121vh);height:100%;transform:translateX(-50%)}
+#game[data-screen=afterword] #line{top:15%;min-width:min(41vw,73vh);font-size:clamp(16px,min(1.85vw,2.75vh),32px);padding:1.12em 2.7em 1em 1.65em}
+#game[data-screen=afterword] #actors button.speaks{filter:drop-shadow(0 2px 7px #ffdd8a91)}
+#game[data-screen=afterword] #actors button:not(.speaks){filter:brightness(.94)}
+#game[data-screen=afterword] #actors button.speaks::before{top:-12%}
+#filmStamp{font-size:clamp(15px,2.1vmin,29px);color:#ffdda0;position:relative;margin-bottom:.53em}
+#filmStamp .icon{height:1.55em;width:1.55em}
+#passage[data-direction=home] #filmStamp{color:#723e37}
+#filmStamp::before,#filmStamp::after{position:absolute;content:"✦";top:.17em;left:-1.6em;font-size:.78em}
+#filmStamp::after{left:auto;right:-1.6em}
+#mast .over{font-size:.475em}
+#mast .over::before,#mast .over::after{width:1.5em;height:.35em}
+#mast .over span{margin-left:.14em}
+#game[data-screen=ending] #air{visibility:hidden}
+@media(orientation:portrait){
+ #game[data-screen=afterword] #actors{width:96%;height:62%;bottom:7%}
+ #game[data-screen=afterword] #line{top:20%;min-width:0;width:84%;font-size:clamp(15px,4.1vw,28px)}
+ #filmWords{font-size:clamp(14px,4.2vw,26px);letter-spacing:.04em}
+ #filmHead{font-size:clamp(28px,8.2vw,64px);margin:.35em 0 .58em}
+ #filmSmall{font-size:clamp(12px,3.45vw,23px)}
+ #filmCaption{top:32%;width:98%}
+ #filmStamp{margin-bottom:1em}
+ #passage[data-direction=home] #filmCaption{top:30%}
+ #passage[data-direction=home][data-shot="1"] #filmHead{font-size:8vw}
+ #filmButtons{gap:9px}
+ #filmNext,#filmPhoto{font-size:clamp(14px,4vw,23px);padding:.64em .95em;min-width:7.8em}
+ #game[data-screen=opening] #scene{background-position:79% 67.5%}
+ #game[data-screen=ending] #scene{background-position:24% 67.5%}
+ #filmSkip{font-size:13px;padding:0 1.02em}
+ #mast .over{font-size:.46em}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #filmStamp{display:none}
+ #filmSmall{font-size:12px}
+ #filmCaption{top:28%}
+ #filmHead{font-size:min(5.7vw,7.45vh);margin:.18em 0}
+ #filmWords{font-size:clamp(13px,3.8vh,18px);line-height:1.52;min-height:3.04em}
+ #filmBar{bottom:calc(var(--safeB) + 2.4vh);gap:1.1vh}
+ #filmNext,#filmPhoto{min-height:35px;font-size:13px}
+ #filmSkip{font-size:12px}
+ #filmProgress{height:10px}
+ #filmTools{gap:6px}
+ #filmProgress i{width:6px;height:6px}
+ #game[data-screen=afterword] #actors{height:94%;bottom:3%}
+ #game[data-screen=afterword] #line{top:14%;width:46vw;min-width:0;font-size:clamp(12px,3.5vh,18px)}
+}
+@media(max-width:360px){
+ #filmTools{gap:6px}
+ #filmSkip{font-size:12px}
+ #filmHead{font-size:7.7vw}
+ #filmNext,#filmPhoto{font-size:13px}
+}
+@media(orientation:portrait) and (min-aspect-ratio:7/10){
+ #filmStamp{display:none}
+ #filmCaption{top:30%}
+ #filmHead{margin:.23em 0;font-size:6vh}
+ #filmWords{font-size:2.55vh}
+ #filmSmall{font-size:2vh}
+ #passage[data-direction=home][data-shot="1"] #filmHead{font-size:6.3vh}
+}

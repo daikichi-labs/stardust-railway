@@ -1,0 +1,409 @@
+{
+  "version": "1.0",
+  "engine": "1.2",
+  "characters": {
+    "kin": {
+      "skin": "kin",
+      "voice": "配達のことは即答。自分のことを聞かれると手元の話に戻る。",
+      "blindspot": "人に任せず最後まで抱え込む。"
+    },
+    "nana": {
+      "skin": "nana",
+      "voice": "まず手を貸し、相手が嫌がれば、別のやり方を短く提案する。",
+      "blindspot": "先回りして相手の望みを決めがち。"
+    },
+    "roku": {
+      "skin": "roku",
+      "voice": "数字と道具には正確。照れると測定の話を始める。",
+      "blindspot": "調整に夢中で肝心の用事を忘れる。"
+    },
+    "shiro": {
+      "skin": "nine",
+      "voice": "見つけたことから小さな声で言う。相手が気づくのを待つ。",
+      "blindspot": "説明する前に自分で動いてしまう。"
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "relationship": "運転士の指差し確認。",
+      "place": "星見橋。雲が切れた夜。",
+      "ui": "夜汽車を見送って、線路を直しに行く。",
+      "focus": "何をするゲームか、最後の台詞から予想できるか。",
+      "rules": [
+        "DIALOGUE-001",
+        "DIALOGUE-003",
+        "DIALOGUE-006"
+      ],
+      "lines": [
+        {
+          "id": "opening-1",
+          "speaker": "kin",
+          "motion": "ear",
+          "text": "ぼくはピノ。\n星くず鉄道の運転士。",
+          "intention": "夜汽車に乗せる",
+          "phase": "enter",
+          "pause_before": 0,
+          "pause_after": 350
+        },
+        {
+          "id": "opening-2",
+          "speaker": "kin",
+          "motion": "read",
+          "text": "ナナ、ロク、シロ。\n夜明けまでに、みんなを迎えに。",
+          "intention": "今夜の仕事を確認する",
+          "phase": "enter",
+          "pause_before": 0,
+          "pause_after": 350
+        },
+        {
+          "id": "opening-3",
+          "speaker": "kin",
+          "motion": "shock",
+          "text": "あっ、流れ星！\n線路がくるっと回っちゃった。",
+          "intention": "線路の異変に気づく",
+          "phase": "enter",
+          "pause_before": 0,
+          "pause_after": 350
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "relationship": "運転手の指差し確認。",
+      "place": "始発の小さなホーム。",
+      "ui": "きっぷを確認して次の駅へ。",
+      "focus": "３匹の名前を数えてから、手元のきっぷに目が移るか。",
+      "rules": [
+        "DIALOGUE-001",
+        "DIALOGUE-003",
+        "DIALOGUE-006"
+      ],
+      "lines": [
+        {
+          "id": "first-1",
+          "speaker": "kin",
+          "motion": "read",
+          "text": "森でナナ、丘でロク。\n灯台でシロ。お迎えは、３匹。",
+          "intention": "乗せ忘れがないよう確かめる",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        },
+        {
+          "id": "first-2",
+          "speaker": "kin",
+          "motion": "ear",
+          "text": "……あれ。\nきっぷが１枚、あまる。",
+          "intention": "手元の数を疑う",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        },
+        {
+          "id": "first-3",
+          "speaker": "kin",
+          "motion": "pocket",
+          "text": "なくさないように、こっちのほっぺ。",
+          "intention": "ひとまずしまって先へ進む",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        }
+      ]
+    },
+    {
+      "id": "woods",
+      "relationship": "鞄の繕いを頼める付き合い。",
+      "place": "森。仕立て屋の仕事帰り。",
+      "ui": "ナナを乗せる。",
+      "focus": "ナナの最後のひと言にどんな気遣いがあるか。",
+      "rules": [
+        "DIALOGUE-002",
+        "DIALOGUE-004",
+        "DIALOGUE-005"
+      ],
+      "lines": [
+        {
+          "id": "woods-1",
+          "speaker": "nana",
+          "motion": "alert",
+          "text": "あらら。ほっぺ、四角いよ。",
+          "intention": "いつもと違うことを教える",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        },
+        {
+          "id": "woods-2",
+          "speaker": "kin",
+          "motion": "pout",
+          "text": "きっぷが１枚、多くって。\nナナの鞄に入れていい？",
+          "intention": "大事な荷物を預ける",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        },
+        {
+          "id": "woods-3",
+          "speaker": "nana",
+          "motion": "look-back",
+          "text": "じゃ、折り目だけ伸ばすね。",
+          "intention": "できる分だけ手を貸す",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        },
+        {
+          "id": "woods-4",
+          "speaker": "nana",
+          "motion": "sniff",
+          "text": "はい。これは、持ってて。",
+          "intention": "本当の持ち主に返す",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        }
+      ]
+    },
+    {
+      "id": "hill",
+      "relationship": "得意なことはそれぞれに頼む。",
+      "place": "風車の音がする小さなホーム。",
+      "ui": "ロクを乗せる。",
+      "focus": "測った理由を説明せず、口を滑らせたことが分かるか。",
+      "rules": [
+        "DIALOGUE-003",
+        "DIALOGUE-006",
+        "DIALOGUE-010"
+      ],
+      "lines": [
+        {
+          "id": "hill-1",
+          "speaker": "roku",
+          "motion": "sniff",
+          "text": "窓のはば、ひげまで入れて\nちょうど４匹ぶん。",
+          "intention": "頼まれた寸法を報告する",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        },
+        {
+          "id": "hill-2",
+          "speaker": "kin",
+          "motion": "look",
+          "text": "４匹？",
+          "intention": "人数を数え直す",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        },
+        {
+          "id": "hill-3",
+          "speaker": "roku",
+          "motion": "look-back",
+          "text": "……窓、ぴかぴかにしといた。",
+          "intention": "話題を変えて秘密を守る",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "relationship": "いつも先に道を見てくれる相手。",
+      "place": "湖の灯台。運転席のすぐ下。",
+      "ui": "シロを乗せる。",
+      "focus": "プレイヤーも線路を見ていたことを思い出すか。",
+      "rules": [
+        "DIALOGUE-002",
+        "DIALOGUE-007",
+        "DIALOGUE-012"
+      ],
+      "lines": [
+        {
+          "id": "light-1",
+          "speaker": "shiro",
+          "motion": "alert",
+          "text": "ねえ。湖に、お月さまがふたつ。\n見えた？",
+          "intention": "見つけたものを共有する",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        },
+        {
+          "id": "light-2",
+          "speaker": "kin",
+          "motion": "shy",
+          "text": "ごめん。線路、見てた。",
+          "intention": "見落とした理由を伝える",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        },
+        {
+          "id": "light-3",
+          "speaker": "shiro",
+          "motion": "look-back",
+          "text": "……そっか。\nじゃあ、次はいっしょに。",
+          "intention": "次に見られる景色の約束をする",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        }
+      ]
+    },
+    {
+      "id": "peak",
+      "relationship": "３匹は同じことを知っている。",
+      "place": "明け星天文台。ここから先に線路はない。",
+      "ui": "車内へ。",
+      "focus": "運転手が自分の番だと気づくより前にプレイヤーは気づくか。",
+      "rules": [
+        "DIALOGUE-003",
+        "DIALOGUE-005",
+        "DIALOGUE-011"
+      ],
+      "lines": [
+        {
+          "id": "peak-1",
+          "speaker": "kin",
+          "motion": "up",
+          "text": "終点です。\nお忘れものは……",
+          "intention": "いつものように案内する",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        },
+        {
+          "id": "peak-2",
+          "speaker": "nana",
+          "motion": "alert",
+          "text": "ひとつあるよ。左のほっぺ。",
+          "intention": "お客を呼び止める",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        },
+        {
+          "id": "peak-3",
+          "speaker": "kin",
+          "motion": "read",
+          "text": "あ。……このきっぷ、\nぼくの名前だ。",
+          "intention": "知らなかった宛名を読む",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        },
+        {
+          "id": "peak-4",
+          "speaker": "roku",
+          "motion": "sniff",
+          "text": "４匹ぶん、ちゃんと測ったから。",
+          "intention": "座れることを請け合う",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        },
+        {
+          "id": "peak-5",
+          "speaker": "shiro",
+          "motion": "look-back",
+          "text": "早く。空、ほどけてきたよ。",
+          "intention": "窓辺の空席に案内する",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 210
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "relationship": "この窓を一緒に見るのは初めて。",
+      "place": "停車した客車。朝日がのぼる。",
+      "ui": "窓ぎわに座る。",
+      "focus": "あと一言で景色を言い過ぎていないか。",
+      "rules": [
+        "DIALOGUE-002",
+        "DIALOGUE-004"
+      ],
+      "lines": [
+        {
+          "id": "morning-1",
+          "speaker": "kin",
+          "motion": "look",
+          "text": "……窓って、こんなに大きかったんだ。",
+          "intention": "同じ車内を違う目で見る",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 400
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "relationship": "次は一緒に月を見ようと約束したふたり。",
+      "place": "朝の客車から星見橋へ。",
+      "ui": "窓ぎわの４匹の会話を聞き、朝の星見橋を渡る。",
+      "focus": "シロがピノを見ていたことが、言葉から伝わるか。",
+      "rules": [
+        "DIALOGUE-001",
+        "DIALOGUE-003",
+        "DIALOGUE-006"
+      ],
+      "lines": [
+        {
+          "id": "ending-1",
+          "speaker": "kin",
+          "motion": "ear",
+          "text": "シロ、見て。\n朝日が、ふたつ！",
+          "intention": "窓の外の発見を伝える",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 350
+        },
+        {
+          "id": "ending-2",
+          "speaker": "kin",
+          "motion": "look",
+          "text": "空にひとつ、川にひとつ。",
+          "intention": "指をさして確かめる",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 350
+        },
+        {
+          "id": "ending-3",
+          "speaker": "shiro",
+          "motion": "sniff",
+          "text": "……みっつ、だよ。",
+          "intention": "もう一つの光に気づく",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 350
+        },
+        {
+          "id": "ending-4",
+          "speaker": "kin",
+          "motion": "ear",
+          "text": "えっ。どこ？",
+          "intention": "見落とした光を探す",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 350
+        },
+        {
+          "id": "ending-5",
+          "speaker": "shiro",
+          "motion": "alert",
+          "text": "ピノの目のなか。",
+          "intention": "目が合うのを待って教える",
+          "phase": "solved",
+          "pause_before": 0,
+          "pause_after": 350
+        }
+      ]
+    }
+  ]
+}
